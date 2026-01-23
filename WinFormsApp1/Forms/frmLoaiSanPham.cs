@@ -33,6 +33,8 @@ namespace QuanLyBanHang.Forms
             txtTenLoai.DataBindings.Add("Text", bindingSource, "TenLoai", false, DataSourceUpdateMode.Never);
 
             dataGridView.DataSource = bindingSource;
+
+            dataGridView.RowHeadersVisible = false;
         }
         private void BatTatChucNang(bool giaTri)
         {

@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            txtTenLoai = new TextBox();
+            txtTenHangSanXuat = new TextBox();
             groupBox1 = new GroupBox();
             btnThoat = new Button();
             btnHuyBo = new Button();
@@ -40,18 +40,18 @@
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
             ID = new DataGridViewTextBoxColumn();
-            TenLoai = new DataGridViewTextBoxColumn();
+            TenHangSanXuat = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
             // 
-            // txtTenLoai
+            // txtTenHangSanXuat
             // 
-            txtTenLoai.Location = new Point(165, 30);
-            txtTenLoai.Name = "txtTenLoai";
-            txtTenLoai.Size = new Size(592, 27);
-            txtTenLoai.TabIndex = 0;
+            txtTenHangSanXuat.Location = new Point(165, 30);
+            txtTenHangSanXuat.Name = "txtTenHangSanXuat";
+            txtTenHangSanXuat.Size = new Size(592, 27);
+            txtTenHangSanXuat.TabIndex = 0;
             // 
             // groupBox1
             // 
@@ -62,13 +62,13 @@
             groupBox1.Controls.Add(btnSua);
             groupBox1.Controls.Add(btnThem);
             groupBox1.Controls.Add(label1);
-            groupBox1.Controls.Add(txtTenLoai);
+            groupBox1.Controls.Add(txtTenHangSanXuat);
             groupBox1.Location = new Point(12, 12);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(764, 122);
             groupBox1.TabIndex = 3;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Thông tin hãng sản xuất";
+            groupBox1.Text = "Thông tin hàng sản xuất";
             // 
             // btnThoat
             // 
@@ -78,6 +78,7 @@
             btnThoat.TabIndex = 6;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = true;
+            btnThoat.Click += btnThoat_Click;
             // 
             // btnHuyBo
             // 
@@ -87,6 +88,7 @@
             btnHuyBo.TabIndex = 5;
             btnHuyBo.Text = "Hủy bỏ";
             btnHuyBo.UseVisualStyleBackColor = true;
+            btnHuyBo.Click += btnHuyBo_Click;
             // 
             // btnLuu
             // 
@@ -96,6 +98,7 @@
             btnLuu.TabIndex = 4;
             btnLuu.Text = "Lưu ";
             btnLuu.UseVisualStyleBackColor = true;
+            btnLuu.Click += btnLuu_Click;
             // 
             // btnXoa
             // 
@@ -105,6 +108,7 @@
             btnXoa.TabIndex = 3;
             btnXoa.Text = "Xóa";
             btnXoa.UseVisualStyleBackColor = true;
+            btnXoa.Click += btnXoa_Click;
             // 
             // btnSua
             // 
@@ -114,6 +118,7 @@
             btnSua.TabIndex = 2;
             btnSua.Text = "Sửa";
             btnSua.UseVisualStyleBackColor = true;
+            btnSua.Click += btnSua_Click;
             // 
             // btnThem
             // 
@@ -123,6 +128,7 @@
             btnThem.TabIndex = 1;
             btnThem.Text = "Thêm";
             btnThem.UseVisualStyleBackColor = true;
+            btnThem.Click += btnThem_Click;
             // 
             // label1
             // 
@@ -131,7 +137,7 @@
             label1.Name = "label1";
             label1.Size = new Size(150, 20);
             label1.TabIndex = 0;
-            label1.Text = "Tên hãng sản xuất (*):";
+            label1.Text = "Tên hàng sản xuất (*):";
             // 
             // groupBox2
             // 
@@ -141,15 +147,17 @@
             groupBox2.Size = new Size(765, 449);
             groupBox2.TabIndex = 4;
             groupBox2.TabStop = false;
-            groupBox2.Text = "Danh sách các hãng sản xuất";
+            groupBox2.Text = "Danh sách các hàng sản xuất";
             // 
             // dataGridView
             // 
             dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
+            dataGridView.AllowUserToOrderColumns = true;
+            dataGridView.AllowUserToResizeColumns = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenLoai });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenHangSanXuat });
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(3, 23);
             dataGridView.MultiSelect = false;
@@ -165,12 +173,12 @@
             ID.MinimumWidth = 6;
             ID.Name = "ID";
             // 
-            // TenLoai
+            // TenHangSanXuat
             // 
-            TenLoai.DataPropertyName = "TenLoai";
-            TenLoai.HeaderText = "Tên hãng sản xuất";
-            TenLoai.MinimumWidth = 6;
-            TenLoai.Name = "TenLoai";
+            TenHangSanXuat.DataPropertyName = "TenHangSanXuat";
+            TenHangSanXuat.HeaderText = "Tên hãng sản xuất ";
+            TenHangSanXuat.MinimumWidth = 6;
+            TenHangSanXuat.Name = "TenHangSanXuat";
             // 
             // frmHangSanXuat
             // 
@@ -181,6 +189,7 @@
             Controls.Add(groupBox2);
             Name = "frmHangSanXuat";
             Text = "frmHangSanXuat";
+            Load += frmHangSanXuat_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
@@ -190,7 +199,7 @@
 
         #endregion
 
-        private TextBox txtTenLoai;
+        private TextBox txtTenHangSanXuat;
         private GroupBox groupBox1;
         private Button btnThoat;
         private Button btnHuyBo;
@@ -202,6 +211,6 @@
         private GroupBox groupBox2;
         private DataGridView dataGridView;
         private DataGridViewTextBoxColumn ID;
-        private DataGridViewTextBoxColumn TenLoai;
+        private DataGridViewTextBoxColumn TenHangSanXuat;
     }
 }
