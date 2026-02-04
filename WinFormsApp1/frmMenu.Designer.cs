@@ -30,7 +30,7 @@
         {
             groupBox1 = new GroupBox();
             button6 = new Button();
-            button5 = new Button();
+            btnSanPham = new Button();
             btnFormNhanVien = new Button();
             btnFormKhachHang = new Button();
             btnFormHangSanXuat = new Button();
@@ -41,7 +41,7 @@
             // groupBox1
             // 
             groupBox1.Controls.Add(button6);
-            groupBox1.Controls.Add(button5);
+            groupBox1.Controls.Add(btnSanPham);
             groupBox1.Controls.Add(btnFormNhanVien);
             groupBox1.Controls.Add(btnFormKhachHang);
             groupBox1.Controls.Add(btnFormHangSanXuat);
@@ -62,14 +62,15 @@
             button6.Text = "button6";
             button6.UseVisualStyleBackColor = true;
             // 
-            // button5
+            // btnSanPham
             // 
-            button5.Location = new Point(232, 88);
-            button5.Name = "button5";
-            button5.Size = new Size(218, 54);
-            button5.TabIndex = 4;
-            button5.Text = "button5";
-            button5.UseVisualStyleBackColor = true;
+            btnSanPham.Location = new Point(232, 88);
+            btnSanPham.Name = "btnSanPham";
+            btnSanPham.Size = new Size(218, 54);
+            btnSanPham.TabIndex = 4;
+            btnSanPham.Text = "Sản Phẩm";
+            btnSanPham.UseVisualStyleBackColor = true;
+            btnSanPham.Click += btnSanPham_Click;
             // 
             // btnFormNhanVien
             // 
@@ -97,7 +98,7 @@
             btnFormHangSanXuat.Name = "btnFormHangSanXuat";
             btnFormHangSanXuat.Size = new Size(218, 54);
             btnFormHangSanXuat.TabIndex = 1;
-            btnFormHangSanXuat.Text = "Hàng Sản Xuất";
+            btnFormHangSanXuat.Text = "Hãng Sản Xuất";
             btnFormHangSanXuat.UseVisualStyleBackColor = true;
             btnFormHangSanXuat.Click += btnFormHangSanXuat_Click;
             // 
@@ -128,7 +129,7 @@
 
         private GroupBox groupBox1;
         private Button button6;
-        private Button button5;
+        private Button btnSanPham;
         private Button btnFormNhanVien;
         private Button btnFormKhachHang;
         private Button btnFormHangSanXuat;
