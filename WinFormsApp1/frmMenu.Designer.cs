@@ -1,0 +1,137 @@
+﻿namespace QuanLyBanHang
+{
+    partial class frmMenu
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            groupBox1 = new GroupBox();
+            button6 = new Button();
+            button5 = new Button();
+            btnFormNhanVien = new Button();
+            btnFormKhachHang = new Button();
+            btnFormHangSanXuat = new Button();
+            btnFormLoaiSanPham = new Button();
+            groupBox1.SuspendLayout();
+            SuspendLayout();
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(button6);
+            groupBox1.Controls.Add(button5);
+            groupBox1.Controls.Add(btnFormNhanVien);
+            groupBox1.Controls.Add(btnFormKhachHang);
+            groupBox1.Controls.Add(btnFormHangSanXuat);
+            groupBox1.Controls.Add(btnFormLoaiSanPham);
+            groupBox1.Location = new Point(12, 12);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(461, 216);
+            groupBox1.TabIndex = 0;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Chọn form:";
+            // 
+            // button6
+            // 
+            button6.Location = new Point(232, 148);
+            button6.Name = "button6";
+            button6.Size = new Size(218, 54);
+            button6.TabIndex = 5;
+            button6.Text = "button6";
+            button6.UseVisualStyleBackColor = true;
+            // 
+            // button5
+            // 
+            button5.Location = new Point(232, 88);
+            button5.Name = "button5";
+            button5.Size = new Size(218, 54);
+            button5.TabIndex = 4;
+            button5.Text = "button5";
+            button5.UseVisualStyleBackColor = true;
+            // 
+            // btnFormNhanVien
+            // 
+            btnFormNhanVien.Location = new Point(232, 28);
+            btnFormNhanVien.Name = "btnFormNhanVien";
+            btnFormNhanVien.Size = new Size(218, 54);
+            btnFormNhanVien.TabIndex = 3;
+            btnFormNhanVien.Text = "Nhân Viên";
+            btnFormNhanVien.UseVisualStyleBackColor = true;
+            btnFormNhanVien.Click += btnFormNhanVien_Click;
+            // 
+            // btnFormKhachHang
+            // 
+            btnFormKhachHang.Location = new Point(8, 148);
+            btnFormKhachHang.Name = "btnFormKhachHang";
+            btnFormKhachHang.Size = new Size(218, 54);
+            btnFormKhachHang.TabIndex = 2;
+            btnFormKhachHang.Text = "Khách Hàng";
+            btnFormKhachHang.UseVisualStyleBackColor = true;
+            btnFormKhachHang.Click += btnFormKhachHang_Click;
+            // 
+            // btnFormHangSanXuat
+            // 
+            btnFormHangSanXuat.Location = new Point(8, 88);
+            btnFormHangSanXuat.Name = "btnFormHangSanXuat";
+            btnFormHangSanXuat.Size = new Size(218, 54);
+            btnFormHangSanXuat.TabIndex = 1;
+            btnFormHangSanXuat.Text = "Hàng Sản Xuất";
+            btnFormHangSanXuat.UseVisualStyleBackColor = true;
+            btnFormHangSanXuat.Click += btnFormHangSanXuat_Click;
+            // 
+            // btnFormLoaiSanPham
+            // 
+            btnFormLoaiSanPham.Location = new Point(8, 28);
+            btnFormLoaiSanPham.Name = "btnFormLoaiSanPham";
+            btnFormLoaiSanPham.Size = new Size(218, 54);
+            btnFormLoaiSanPham.TabIndex = 0;
+            btnFormLoaiSanPham.Text = "Loại Sản Phẩm";
+            btnFormLoaiSanPham.UseVisualStyleBackColor = true;
+            btnFormLoaiSanPham.Click += btnFormLoaiSanPham_Click;
+            // 
+            // frmMenu
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(481, 233);
+            Controls.Add(groupBox1);
+            Name = "frmMenu";
+            Text = "Menu";
+            Load += frmMenu_Load;
+            groupBox1.ResumeLayout(false);
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private GroupBox groupBox1;
+        private Button button6;
+        private Button button5;
+        private Button btnFormNhanVien;
+        private Button btnFormKhachHang;
+        private Button btnFormHangSanXuat;
+        private Button btnFormLoaiSanPham;
+    }
+}

@@ -153,8 +153,6 @@
             // 
             dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
-            dataGridView.AllowUserToOrderColumns = true;
-            dataGridView.AllowUserToResizeColumns = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenHangSanXuat });
@@ -162,9 +160,10 @@
             dataGridView.Location = new Point(3, 23);
             dataGridView.MultiSelect = false;
             dataGridView.Name = "dataGridView";
+            dataGridView.RowHeadersVisible = false;
             dataGridView.RowHeadersWidth = 51;
             dataGridView.Size = new Size(759, 423);
-            dataGridView.TabIndex = 0;
+            dataGridView.TabIndex = 1;
             // 
             // ID
             // 
@@ -176,7 +175,7 @@
             // TenHangSanXuat
             // 
             TenHangSanXuat.DataPropertyName = "TenHangSanXuat";
-            TenHangSanXuat.HeaderText = "Tên hãng sản xuất ";
+            TenHangSanXuat.HeaderText = "Tên hàng sản xuất";
             TenHangSanXuat.MinimumWidth = 6;
             TenHangSanXuat.Name = "TenHangSanXuat";
             // 
@@ -184,7 +183,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 717);
+            ClientSize = new Size(786, 601);
             Controls.Add(groupBox1);
             Controls.Add(groupBox2);
             Name = "frmHangSanXuat";
