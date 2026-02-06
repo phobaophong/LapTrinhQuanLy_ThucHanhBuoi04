@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             v1 = new GroupBox();
+            btnXoayAnh = new Button();
             picHinhAnh = new PictureBox();
             btnDoiAnh = new Button();
             btnXuat = new Button();
@@ -71,6 +72,7 @@
             // 
             // v1
             // 
+            v1.Controls.Add(btnXoayAnh);
             v1.Controls.Add(picHinhAnh);
             v1.Controls.Add(btnDoiAnh);
             v1.Controls.Add(btnXuat);
@@ -100,6 +102,16 @@
             v1.TabIndex = 2;
             v1.TabStop = false;
             v1.Text = "Thông tin sản phẩm";
+            // 
+            // btnXoayAnh
+            // 
+            btnXoayAnh.Location = new Point(824, 59);
+            btnXoayAnh.Name = "btnXoayAnh";
+            btnXoayAnh.Size = new Size(94, 29);
+            btnXoayAnh.TabIndex = 16;
+            btnXoayAnh.Text = "Xoay ảnh";
+            btnXoayAnh.UseVisualStyleBackColor = true;
+            btnXoayAnh.Click += btnXoayAnh_Click;
             // 
             // picHinhAnh
             // 
@@ -442,5 +454,6 @@
         private DataGridViewTextBoxColumn SoLuong;
         private DataGridViewTextBoxColumn DonGia;
         private DataGridViewTextBoxColumn HinhAnh;
+        private Button btnXoayAnh;
     }
 }

@@ -35,11 +35,15 @@
             btnFormKhachHang = new Button();
             btnFormHangSanXuat = new Button();
             btnFormLoaiSanPham = new Button();
+            button1 = new Button();
+            button2 = new Button();
             groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(button1);
+            groupBox1.Controls.Add(button2);
             groupBox1.Controls.Add(button6);
             groupBox1.Controls.Add(btnSanPham);
             groupBox1.Controls.Add(btnFormNhanVien);
@@ -48,7 +52,7 @@
             groupBox1.Controls.Add(btnFormLoaiSanPham);
             groupBox1.Location = new Point(12, 12);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(461, 216);
+            groupBox1.Size = new Size(461, 301);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Chọn form:";
@@ -112,11 +116,29 @@
             btnFormLoaiSanPham.UseVisualStyleBackColor = true;
             btnFormLoaiSanPham.Click += btnFormLoaiSanPham_Click;
             // 
+            // button1
+            // 
+            button1.Location = new Point(232, 208);
+            button1.Name = "button1";
+            button1.Size = new Size(218, 54);
+            button1.TabIndex = 7;
+            button1.Text = "button1";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            button2.Location = new Point(8, 208);
+            button2.Name = "button2";
+            button2.Size = new Size(218, 54);
+            button2.TabIndex = 6;
+            button2.Text = "Khách Hàng";
+            button2.UseVisualStyleBackColor = true;
+            // 
             // frmMenu
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(481, 233);
+            ClientSize = new Size(481, 341);
             Controls.Add(groupBox1);
             Name = "frmMenu";
             Text = "Menu";
@@ -134,5 +156,7 @@
         private Button btnFormKhachHang;
         private Button btnFormHangSanXuat;
         private Button btnFormLoaiSanPham;
+        private Button button1;
+        private Button button2;
     }
 }

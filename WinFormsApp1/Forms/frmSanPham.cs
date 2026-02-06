@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
@@ -17,6 +18,7 @@ namespace QuanLyBanHang.Forms
         bool xuLySua = false;
         bool xuLyThem = false; // Kiểm tra có nhấn vào nút Thêm hay không?
         int id; // Lấy mã sản phẩm (dùng cho Sửa và Xóa)
+        string hinhAnhTam = "";
         string imagesFolder = Application.StartupPath.Replace("bin\\Debug\\net5.0-windows", "Images");
 
         public frmSanPham()
@@ -107,6 +109,7 @@ namespace QuanLyBanHang.Forms
                 TenSanPham = r.TenSanPham,
                 SoLuong = r.SoLuong,
                 DonGia = r.DonGia,
+                MoTa = r.MoTa,
                 HinhAnh = r.HinhAnh
             }).ToList();
             BindingSource bindingSource = new BindingSource();
@@ -177,7 +180,35 @@ namespace QuanLyBanHang.Forms
         private void btnLuu_Click(object sender, EventArgs e)
         {
 
-            if (string.IsNullOrWhiteSpace(cboLoaiSanPham.Text))
+            if (xuLyTimKiem)
+            {
+                // ================= TÌM KIẾM =================
+                var query = context.SanPham.AsQueryable();
+
+                // Tìm theo tên sản phẩm
+                if (!string.IsNullOrWhiteSpace(txtTenSanPham.Text))
+                {
+                    query = query.Where(sp => sp.TenSanPham.Contains(txtTenSanPham.Text));
+                }
+
+                // Lọc theo hãng sản xuất
+                if (cboHangSanXuat.SelectedValue != null)
+                {
+                    int hangID = (int)cboHangSanXuat.SelectedValue;
+                    query = query.Where(sp => sp.HangSanXuatID == hangID);
+                }
+
+                // Lọc theo loại sản phẩm
+                if (cboLoaiSanPham.SelectedValue != null)
+                {
+                    int loaiID = (int)cboLoaiSanPham.SelectedValue;
+                    query = query.Where(sp => sp.LoaiSanPhamID == loaiID);
+                }
+
+                // Hiển thị kết quả lên DataGridView
+                dataGridView.DataSource = query.ToList();
+            }
+            else if (string.IsNullOrWhiteSpace(cboLoaiSanPham.Text))
                 MessageBox.Show("Vui lòng chọn loại sản phẩm.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             else if (string.IsNullOrWhiteSpace(cboHangSanXuat.Text))
                 MessageBox.Show("Vui lòng chọn hãng sản xuất.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -192,7 +223,6 @@ namespace QuanLyBanHang.Forms
                 if (xuLyThem)
                 {
                     SanPham sp = new SanPham();
-                    //Tương tự với các form đã thực hiện
 
                     sp.HangSanXuatID = (int)cboHangSanXuat.SelectedValue;
                     sp.LoaiSanPhamID = (int)cboLoaiSanPham.SelectedValue;
@@ -206,12 +236,11 @@ namespace QuanLyBanHang.Forms
                     context.SaveChanges();
                     frmSanPham_Load(sender, e);
                 }
-                else if(xuLySua)
+                else if (xuLySua)
                 {
                     SanPham sp = context.SanPham.Find(id);
                     if (sp != null)
                     {
-                        // Tương tự với các form đã thực hiện
                         sp.HangSanXuatID = (int)cboHangSanXuat.SelectedValue;
                         sp.LoaiSanPhamID = (int)cboLoaiSanPham.SelectedValue;
                         sp.TenSanPham = txtTenSanPham.Text;
@@ -224,36 +253,7 @@ namespace QuanLyBanHang.Forms
                         frmSanPham_Load(sender, e);
                     }
                 }
-                else if(xuLyTimKiem)
-                {
-                    // ================= TÌM KIẾM =================
-                    var query = context.SanPham.AsQueryable();
-
-                    // Tìm theo tên sản phẩm
-                    if (!string.IsNullOrWhiteSpace(txtTenSanPham.Text))
-                    {
-                        query = query.Where(sp => sp.TenSanPham.Contains(txtTenSanPham.Text));
-                    }
-
-                    // Lọc theo hãng sản xuất
-                    if (cboHangSanXuat.SelectedValue != null)
-                    {
-                        int hangID = (int)cboHangSanXuat.SelectedValue;
-                        query = query.Where(sp => sp.HangSanXuatID == hangID);
-                    }
-
-                    // Lọc theo loại sản phẩm
-                    if (cboLoaiSanPham.SelectedValue != null)
-                    {
-                        int loaiID = (int)cboLoaiSanPham.SelectedValue;
-                        query = query.Where(sp => sp.LoaiSanPhamID == loaiID);
-                    }
-
-                    // Hiển thị kết quả lên DataGridView
-                    dataGridView.DataSource = query.ToList();
-                }
             }
-
         }
 
         private void btnXoa_Click(object sender, EventArgs e)
@@ -269,7 +269,6 @@ namespace QuanLyBanHang.Forms
                 }
                 context.SaveChanges();
                 frmSanPham_Load(sender, e);
-
             }
         }
 
@@ -285,39 +284,34 @@ namespace QuanLyBanHang.Forms
             OpenFileDialog openFileDialog = new OpenFileDialog();
             openFileDialog.Title = "Cập nhật hình ảnh sản phẩm";
             openFileDialog.Filter = "Tập tin hình ảnh|*.jpg;*.jpeg;*.png;*.gif;*.bmp";
-            openFileDialog.Multiselect = false;
 
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
-                // Lấy tên file và đuôi file
                 string fileName = Path.GetFileNameWithoutExtension(openFileDialog.FileName);
                 string ext = Path.GetExtension(openFileDialog.FileName);
-
-                // Chuẩn hóa tên file
                 string tenAnh = GenerateSlug(fileName) + ext;
 
-                // Tạo đường dẫn lưu ảnh
                 string fileSavePath = Path.Combine(imagesFolder, tenAnh);
-
-                // Copy ảnh vào thư mục Images
                 File.Copy(openFileDialog.FileName, fileSavePath, true);
 
-                // Lấy ID sản phẩm đang chọn
-                id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+                picHinhAnh.ImageLocation = fileSavePath;
 
-                // Tìm sản phẩm trong CSDL
-                SanPham sp = context.SanPham.Find(id);
-
-                // Cập nhật tên ảnh
-                sp.HinhAnh = tenAnh;
-
-                // Lưu thay đổi
-                context.SanPham.Update(sp);
-                context.SaveChanges();
-
-                // Load lại form
-                frmSanPham_Load(sender, e);
+                if (xuLyThem)
+                {
+                    hinhAnhTam = tenAnh;
+                }
+                else if (xuLySua)
+                {
+                    id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value);
+                    SanPham sp = context.SanPham.Find(id);
+                    if (sp != null)
+                    {
+                        sp.HinhAnh = tenAnh;
+                        context.SaveChanges();
+                    }
+                }
             }
+
 
         }
 
@@ -333,20 +327,25 @@ namespace QuanLyBanHang.Forms
 
                 string imagePath = Path.Combine(imagesFolder, e.Value.ToString());
 
-                // Nếu file không tồn tại
                 if (!File.Exists(imagePath))
                 {
                     e.Value = null;
                     return;
                 }
 
-                using (Image img = Image.FromFile(imagePath))
+                // ĐỌC FILE KHÔNG LOCK
+                byte[] bytes = File.ReadAllBytes(imagePath);
+
+                using (MemoryStream ms = new MemoryStream(bytes))
                 {
-                    e.Value = new Bitmap(img, 24, 24);
+                    using (Image img = Image.FromStream(ms))
+                    {
+                        e.Value = new Bitmap(img, 24, 24);
+                    }
                 }
             }
         }
-        
+
 
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
@@ -369,6 +368,43 @@ namespace QuanLyBanHang.Forms
         private void btnThoat_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnXoayAnh_Click(object sender, EventArgs e)
+        {
+            if (picHinhAnh.Image == null || string.IsNullOrEmpty(picHinhAnh.ImageLocation))
+            {
+                MessageBox.Show("Chưa có hình ảnh để xoay!", "Thông báo");
+                return;
+            }
+
+            string path = picHinhAnh.ImageLocation;
+
+            // 1️⃣ Đọc file ảnh vào byte[] (KHÔNG LOCK)
+            byte[] imageBytes = File.ReadAllBytes(path);
+
+            Bitmap bmp;
+            using (var ms = new MemoryStream(imageBytes))
+            {
+                bmp = new Bitmap(ms);
+            }
+
+            // 2️⃣ Xoay ảnh
+            bmp.RotateFlip(RotateFlipType.Rotate90FlipNone);
+
+            // 3️⃣ Giải phóng PictureBox
+            picHinhAnh.Image?.Dispose();
+            picHinhAnh.Image = null;
+
+            // 4️⃣ Ghi đè file
+            using (var fs = new FileStream(path, FileMode.Create, FileAccess.Write))
+            {
+                bmp.Save(fs, ImageFormat.Png); // hoặc ImageFormat.Jpeg
+            }
+
+            // 5️⃣ Hiển thị lại
+            picHinhAnh.Image = new Bitmap(bmp);
+            bmp.Dispose();
         }
     }
 }
