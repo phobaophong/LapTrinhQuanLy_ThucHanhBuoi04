@@ -29,14 +29,14 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
-            button6 = new Button();
+            button1 = new Button();
+            button2 = new Button();
+            btnFormHoaDon = new Button();
             btnSanPham = new Button();
             btnFormNhanVien = new Button();
             btnFormKhachHang = new Button();
             btnFormHangSanXuat = new Button();
             btnFormLoaiSanPham = new Button();
-            button1 = new Button();
-            button2 = new Button();
             groupBox1.SuspendLayout();
             SuspendLayout();
             // 
@@ -44,7 +44,7 @@
             // 
             groupBox1.Controls.Add(button1);
             groupBox1.Controls.Add(button2);
-            groupBox1.Controls.Add(button6);
+            groupBox1.Controls.Add(btnFormHoaDon);
             groupBox1.Controls.Add(btnSanPham);
             groupBox1.Controls.Add(btnFormNhanVien);
             groupBox1.Controls.Add(btnFormKhachHang);
@@ -57,14 +57,33 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Chọn form:";
             // 
-            // button6
+            // button1
             // 
-            button6.Location = new Point(232, 148);
-            button6.Name = "button6";
-            button6.Size = new Size(218, 54);
-            button6.TabIndex = 5;
-            button6.Text = "button6";
-            button6.UseVisualStyleBackColor = true;
+            button1.Location = new Point(232, 208);
+            button1.Name = "button1";
+            button1.Size = new Size(218, 54);
+            button1.TabIndex = 7;
+            button1.Text = "button1";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            button2.Location = new Point(8, 208);
+            button2.Name = "button2";
+            button2.Size = new Size(218, 54);
+            button2.TabIndex = 6;
+            button2.Text = "Khách Hàng";
+            button2.UseVisualStyleBackColor = true;
+            // 
+            // btnFormHoaDon
+            // 
+            btnFormHoaDon.Location = new Point(232, 148);
+            btnFormHoaDon.Name = "btnFormHoaDon";
+            btnFormHoaDon.Size = new Size(218, 54);
+            btnFormHoaDon.TabIndex = 5;
+            btnFormHoaDon.Text = "Hóa Đơn";
+            btnFormHoaDon.UseVisualStyleBackColor = true;
+            btnFormHoaDon.Click += btnFormHoaDon_Click;
             // 
             // btnSanPham
             // 
@@ -116,24 +135,6 @@
             btnFormLoaiSanPham.UseVisualStyleBackColor = true;
             btnFormLoaiSanPham.Click += btnFormLoaiSanPham_Click;
             // 
-            // button1
-            // 
-            button1.Location = new Point(232, 208);
-            button1.Name = "button1";
-            button1.Size = new Size(218, 54);
-            button1.TabIndex = 7;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(8, 208);
-            button2.Name = "button2";
-            button2.Size = new Size(218, 54);
-            button2.TabIndex = 6;
-            button2.Text = "Khách Hàng";
-            button2.UseVisualStyleBackColor = true;
-            // 
             // frmMenu
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -150,7 +151,7 @@
         #endregion
 
         private GroupBox groupBox1;
-        private Button button6;
+        private Button btnFormHoaDon;
         private Button btnSanPham;
         private Button btnFormNhanVien;
         private Button btnFormKhachHang;

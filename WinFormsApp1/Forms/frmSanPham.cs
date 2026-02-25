@@ -229,7 +229,7 @@ namespace QuanLyBanHang.Forms
                     sp.TenSanPham = txtTenSanPham.Text;
                     sp.DonGia = (int)numDonGia.Value;
                     sp.SoLuong = (int)numSoLuong.Value;
-                    sp.HinhAnh = picHinhAnh.ImageLocation;
+                    sp.HinhAnh = xuLyThem ? hinhAnhTam : sp.HinhAnh;
                     sp.MoTa = txtMoTa.Text;
 
                     context.SanPham.Add(sp);
@@ -281,34 +281,37 @@ namespace QuanLyBanHang.Forms
 
         private void btnDoiAnh_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.Title = "Cập nhật hình ảnh sản phẩm";
-            openFileDialog.Filter = "Tập tin hình ảnh|*.jpg;*.jpeg;*.png;*.gif;*.bmp";
-
-            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            OpenFileDialog dlg = new OpenFileDialog
             {
-                string fileName = Path.GetFileNameWithoutExtension(openFileDialog.FileName);
-                string ext = Path.GetExtension(openFileDialog.FileName);
-                string tenAnh = GenerateSlug(fileName) + ext;
+                Title = "Chọn hình ảnh sản phẩm",
+                Filter = "Hình ảnh|*.jpg;*.jpeg;*.png;*.gif;*.bmp"
+            };
 
-                string fileSavePath = Path.Combine(imagesFolder, tenAnh);
-                File.Copy(openFileDialog.FileName, fileSavePath, true);
+            if (dlg.ShowDialog() != DialogResult.OK)
+                return;
 
-                picHinhAnh.ImageLocation = fileSavePath;
+            string fileName = Path.GetFileNameWithoutExtension(dlg.FileName);
+            string ext = Path.GetExtension(dlg.FileName);
+            string tenAnh = GenerateSlug(fileName) + ext;
 
-                if (xuLyThem)
+            string fileSavePath = Path.Combine(imagesFolder, tenAnh);
+
+            File.Copy(dlg.FileName, fileSavePath, true);
+
+            picHinhAnh.ImageLocation = fileSavePath;
+
+            if (xuLyThem)
+            {
+                hinhAnhTam = tenAnh;
+            }
+            else if (xuLySua)
+            {
+                int id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value);
+                SanPham sp = context.SanPham.Find(id);
+                if (sp != null)
                 {
-                    hinhAnhTam = tenAnh;
-                }
-                else if (xuLySua)
-                {
-                    id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value);
-                    SanPham sp = context.SanPham.Find(id);
-                    if (sp != null)
-                    {
-                        sp.HinhAnh = tenAnh;
-                        context.SaveChanges();
-                    }
+                    sp.HinhAnh = tenAnh;
+                    context.SaveChanges();
                 }
             }
 
@@ -317,32 +320,36 @@ namespace QuanLyBanHang.Forms
 
         private void dataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            if (dataGridView.Columns[e.ColumnIndex].Name == "HinhAnh")
+            if (dataGridView.Columns[e.ColumnIndex].Name != "HinhAnh")
+                return;
+
+            // CHỈ CHẤP NHẬN STRING
+            if (!(e.Value is string fileName) || string.IsNullOrWhiteSpace(fileName))
             {
-                if (e.Value == null || string.IsNullOrEmpty(e.Value.ToString()))
-                {
-                    e.Value = null;
-                    return;
-                }
+                e.Value = null;
+                return;
+            }
 
-                string imagePath = Path.Combine(imagesFolder, e.Value.ToString());
+            string imagePath = Path.Combine(imagesFolder, fileName);
 
-                if (!File.Exists(imagePath))
-                {
-                    e.Value = null;
-                    return;
-                }
+            if (!File.Exists(imagePath))
+            {
+                e.Value = null;
+                return;
+            }
 
-                // ĐỌC FILE KHÔNG LOCK
+            try
+            {
                 byte[] bytes = File.ReadAllBytes(imagePath);
-
                 using (MemoryStream ms = new MemoryStream(bytes))
+                using (Image img = Image.FromStream(ms))
                 {
-                    using (Image img = Image.FromStream(ms))
-                    {
-                        e.Value = new Bitmap(img, 24, 24);
-                    }
+                    e.Value = new Bitmap(img, 24, 24);
                 }
+            }
+            catch
+            {
+                e.Value = null;
             }
         }
 
@@ -372,7 +379,7 @@ namespace QuanLyBanHang.Forms
 
         private void btnXoayAnh_Click(object sender, EventArgs e)
         {
-            if (picHinhAnh.Image == null || string.IsNullOrEmpty(picHinhAnh.ImageLocation))
+            if (string.IsNullOrEmpty(picHinhAnh.ImageLocation) || !File.Exists(picHinhAnh.ImageLocation))
             {
                 MessageBox.Show("Chưa có hình ảnh để xoay!", "Thông báo");
                 return;
@@ -380,30 +387,30 @@ namespace QuanLyBanHang.Forms
 
             string path = picHinhAnh.ImageLocation;
 
-            // 1️⃣ Đọc file ảnh vào byte[] (KHÔNG LOCK)
-            byte[] imageBytes = File.ReadAllBytes(path);
-
+            // Đọc file không lock
+            byte[] bytes = File.ReadAllBytes(path);
             Bitmap bmp;
-            using (var ms = new MemoryStream(imageBytes))
+
+            using (MemoryStream ms = new MemoryStream(bytes))
             {
                 bmp = new Bitmap(ms);
             }
 
-            // 2️⃣ Xoay ảnh
+            // Xoay ảnh
             bmp.RotateFlip(RotateFlipType.Rotate90FlipNone);
 
-            // 3️⃣ Giải phóng PictureBox
+            // Giải phóng PictureBox
             picHinhAnh.Image?.Dispose();
             picHinhAnh.Image = null;
 
-            // 4️⃣ Ghi đè file
-            using (var fs = new FileStream(path, FileMode.Create, FileAccess.Write))
+            // Ghi đè file
+            using (FileStream fs = new FileStream(path, FileMode.Create, FileAccess.Write))
             {
-                bmp.Save(fs, ImageFormat.Png); // hoặc ImageFormat.Jpeg
+                bmp.Save(fs, ImageFormat.Png);
             }
 
-            // 5️⃣ Hiển thị lại
-            picHinhAnh.Image = new Bitmap(bmp);
+            // Load lại ảnh
+            picHinhAnh.ImageLocation = path;
             bmp.Dispose();
         }
     }

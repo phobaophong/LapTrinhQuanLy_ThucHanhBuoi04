@@ -60,5 +60,13 @@ namespace QuanLyBanHang
             frm.ShowDialog();
             this.Show();
         }
+
+        private void btnFormHoaDon_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            frmHoaDon frm = new frmHoaDon();    
+            frm.ShowDialog();
+            this.Show();
+        }
     }
 }
